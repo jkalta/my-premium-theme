@@ -1,36 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{ request.locale.iso_code }}">
-  <head>
-    {% # Inlined CSS Variables %}
-    {% render 'css-variables' %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} – {{ shop.name }}</title>
 
-    {% comment %}
-      Font preloading:
-      1. Preconnect to font CDN for faster connection
-      2. Preload only the critical font variant (base weight)
-      3. Additional variants load on-demand via @font-face
-    {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-      {% comment %} Preload the base font variant for initial page render {% endcomment %}
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
+  <link rel="stylesheet" href="{{ 'quick-add.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
 
-    {% # Load and preload the critical CSS %}
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+  {%- if template == 'product' -%}
+    {%- assign hero_img = product.featured_image | image_url: width: 1200 -%}
+    <link rel="preload" as="image" href="{{ hero_img }}">
+  {%- endif -%}
 
-    {% # Social, title, etc. %}
-    {% render 'meta-tags' %}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer></script>
 
-    {{ content_for_header }}
-  </head>
+  {{ content_for_header }}
+</head>
+<body>
 
-  <body>
-    {% sections 'header-group' %}
+  <!-- ── HEADER ── -->
+  <header class="site-header">
+    <div class="header-inner">
 
+      <nav class="header-nav header-nav--left">
+        <a href="/collections/all" class="nav-link">Shop</a>
+      </nav>
+
+      <a href="/" class="header-logo">
+        {{ shop.name }}
+      </a>
+
+      <div class="header-nav header-nav--right">
+        <button data-quick-add-trigger class="nav-link quick-add-trigger">
+          Quick Add
+        </button>
+        <a href="/cart" class="nav-link cart-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+          </svg>
+          <span id="cart-count" class="cart-bubble">{{ cart.item_count }}</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ── PAGE CONTENT ── -->
+  <main class="site-main">
     {{ content_for_layout }}
+  </main>
 
-    {% sections 'footer-group' %}
-  </body>
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">{{ shop.name }}</span>
+        <p class="footer-tagline">Premium quality, delivered.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/collections/all" class="footer-link">Shop All</a>
+        <a href="/policies/privacy-policy" class="footer-link">Privacy</a>
+      </div>
+      <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ── QUICK-ADD DRAWER ── -->
+  <div id="drawer-overlay"></div>
+  <div id="quick-add-drawer">
+    <div class="qa-search-wrap">
+      <div class="qa-search-header">
+        <h2 class="qa-heading">Quick Add</h2>
+        <button onclick="window.quickAdd.close()" class="qa-close">&times;</button>
+      </div>
+      <input type="search" id="quick-add-search" placeholder="Search products…" autocomplete="off">
+    </div>
+    <div id="quick-add-results"></div>
+  </div>
+
+</body>
 </html>

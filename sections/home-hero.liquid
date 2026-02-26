@@ -1,0 +1,30 @@
+<section class="home-hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h1 class="hero-title">
+      {{ section.settings.title_line1 }}<br>
+      <em>{{ section.settings.title_line2 }}</em>
+    </h1>
+    <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
+    <a href="{{ section.settings.cta_url }}" class="hero-cta">
+      {{ section.settings.cta_text }}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow text", "default": "New Collection 2024" },
+    { "type": "text", "id": "title_line1", "label": "Title line 1", "default": "Elevate Your" },
+    { "type": "text", "id": "title_line2", "label": "Title line 2 (italic gold)", "default": "Performance" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Premium quality products crafted for those who demand the best." },
+    { "type": "text", "id": "cta_text", "label": "Button text", "default": "Shop the Collection" },
+    { "type": "url",  "id": "cta_url",  "label": "Button URL",  "default": "/collections/all" }
+  ]
+}
+{% endschema %}

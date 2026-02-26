@@ -1,0 +1,29 @@
+<section class="specs-section">
+  <div class="specs-inner">
+    <h2 class="specs-title">{{ section.settings.heading }}</h2>
+
+    {%- assign specs = product.metafields.custom.specs.value -%}
+    {%- if specs != blank -%}
+      <div class="specs-table">
+        {%- for spec in specs -%}
+          {%- assign parts = spec | split: ': ' -%}
+          <div class="specs-row">
+            <span class="specs-label">{{ parts[0] }}</span>
+            <span class="specs-value">{{ parts[1] }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="specs-empty">No specifications have been added for this product yet.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Technical Specs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Technical Specifications" }
+  ]
+}
+{% endschema %}

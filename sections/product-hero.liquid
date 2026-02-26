@@ -1,0 +1,74 @@
+<div class="product-page">
+  <div class="product-layout">
+
+    <!-- LEFT: Image -->
+    <div class="product-gallery">
+      {%- if product.featured_image -%}
+        <img
+          src="{{ product.featured_image | image_url: width: 1200 }}"
+          srcset="{{ product.featured_image | image_url: width: 640 }} 640w,
+                  {{ product.featured_image | image_url: width: 1200 }} 1200w"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+          width="1200" height="1200"
+          fetchpriority="high"
+          loading="eager"
+          decoding="sync">
+      {%- else -%}
+        <div style="aspect-ratio:1/1; background:var(--gray-100); border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:center; color:var(--gray-400); font-size:0.875rem;">
+          No image available
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- RIGHT: Info -->
+    <div class="product-info">
+
+      <div class="product-breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="{{ product.collections.first.url }}">{{ product.collections.first.title | default: 'Products' }}</a>
+        <span>/</span>
+        <span>{{ product.title }}</span>
+      </div>
+
+      {%- if product.vendor != blank -%}
+        <p class="product-vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h1 class="product-name">{{ product.title }}</h1>
+
+      <div class="product-pricing">
+        <span class="product-price-current">{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <span class="product-price-compare">{{ product.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="product-desc">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- form 'product', product -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="product-atc"
+          {% unless product.available %}disabled{% endunless %}>
+          {%- if product.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+        </button>
+      {%- endform -%}
+
+      <a href="/collections/all" class="product-secondary-btn" style="display:block; text-align:center;">
+        Continue Shopping
+      </a>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Hero",
+  "settings": []
+}
+{% endschema %}

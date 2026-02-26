@@ -1,0 +1,48 @@
+<div class="collection-header">
+  <p class="collection-eyebrow">Browse</p>
+  <h1 class="collection-title">{{ collection.title }}</h1>
+  <p class="collection-count">{{ collection.products_count }} products</p>
+</div>
+
+<div class="collection-body">
+  <div class="products-grid">
+    {%- for product in collection.products -%}
+      <a href="{{ product.url }}" class="product-card">
+        <div class="product-card-image">
+          {%- if product.featured_image -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 600 }}"
+              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+              width="600" height="600"
+              loading="{% if forloop.index <= 4 %}eager{% else %}lazy{% endif %}">
+          {%- endif -%}
+          {%- if product.compare_at_price > product.price -%}
+            <span class="product-card-badge">Sale</span>
+          {%- endif -%}
+          {%- unless product.available -%}
+            <span class="product-card-badge" style="background:var(--gray-400)">Sold Out</span>
+          {%- endunless -%}
+        </div>
+        <div class="product-card-info">
+          {%- if product.vendor != blank -%}
+            <p class="product-card-vendor">{{ product.vendor }}</p>
+          {%- endif -%}
+          <h3 class="product-card-title">{{ product.title }}</h3>
+          <p class="product-card-price">
+            {{ product.price | money }}
+            {%- if product.compare_at_price > product.price -%}
+              <span class="product-price-compare">{{ product.compare_at_price | money }}</span>
+            {%- endif -%}
+          </p>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}
